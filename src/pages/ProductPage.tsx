@@ -131,7 +131,7 @@ export default function ProductPage() {
             note="A working preview with sample data. Click around: everything here responds."
           />
           <Reveal>
-            <div className="bg-white border border-ink/12">
+            <div className="bg-white border-2 border-signal/40 shadow-[0_24px_70px_-20px_rgba(31,79,168,0.35)] ring-8 ring-signal/10">
               <div className="px-5 py-3.5 border-b border-ink/10 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 bg-signal/10 text-signal flex items-center justify-center"><Icon className="w-4 h-4" strokeWidth={1.7} /></span>

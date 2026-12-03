@@ -166,11 +166,16 @@ new page   480ms   fade in + 14px rise   cubic-bezier(0.22, 1, 0.36, 1)   enter 
 ### Rules
 
 - **Motion answers an action or it does not ship.** Navigation, hover, form feedback.
-  Not scroll-triggered reveals, parallax, marquees or entrance animations. Drawings are
-  static.
+  Not parallax, marquees or decorative entrance animations. **The one exception is the
+  illustrations** (section 6): they draw themselves in once, the first time they scroll
+  into view, and a few keep a small purposeful loop (the CRM card, the POS scan beam).
+  Nothing else on a page animates on scroll.
 - **`prefers-reduced-motion` disables all of it.** `.page-enter` is switched off.
   Navigation still works — only the movement goes.
 - The interactive demo dashboard may animate its own data. That is the one exception.
+- **Hover underline on footer links is hand-drawn** (`.flink`, section 7): a wobbly pen
+  stroke that draws in left to right over 450ms. It is the hover state, so it answers an
+  action.
 - `.pulse-dot` is allowed on live-status indicators. It pauses when offscreen or when the
   tab is hidden, and stops under reduced motion.
 - **Third-party widgets must not move the layout.** The Tawk.to chat widget loads on the
@@ -190,11 +195,53 @@ text, and they are the **one deliberate exception to "no decoration"**.
   route, the tick), and **`bone` for flat fills**. On dark panels the lines are `paper`
   and the accent is `wave`.
 - **No gradients, no shadows.**
+- **Text inside a drawing is allowed only when it makes the drawing readable** and says
+  nothing the page does not (the CRM board's "New / Talking / Won" column labels, the
+  "2025" tag). Use the page font, 12px, bold. Never invent copy.
 - **A slight wobble** from a shared SVG filter, so lines read as hand-drawn. `DoodleDefs`
   (rendered once in `App`) defines three filters: `sketch` (large drawings, low-frequency
   so lines bend rather than jitter), `sketch-md` (64px icons) and `sketch-sm` (24px
   icons). Filter values are in the SVG's own units, so use the one that matches the
   drawing's size.
+
+### Animated drawings
+
+Drawings are not static. They behave like the home hero: **the lines draw themselves**,
+they do not just fade in.
+
+- **How it works.** `useReveal()` in `src/components/Doodles.tsx` is attached to the
+  `<svg>` of 17 drawings (every `ProductDoodle`, Hub, Sheet, Site, Road, Plane, Tangle,
+  Faq, About, Vision, Mission, Team, Contact, NotFound, Insights, Portfolio, Article). The
+  first time the drawing is 25% on screen it tags each shape: outlines get `pd-draw`
+  (`pathLength=1`, `stroke-dashoffset` 1 → 0, 650ms) with fills fading in 400ms behind
+  them; dotted connectors and fill-only shapes get `pd-pop`; connectors then keep
+  marching (`pd-march`). Each shape is staggered 30ms in document order, capped at 1.4s,
+  so draw order follows the order shapes appear in the source: write them in the order
+  you would draw them by hand.
+- **Opt out per shape** by giving it a class. Any element with its own `class` is left
+  alone, which is how the one-off motions below work.
+- **One-off motions** (all gated on `.pd-on`, so they start when the drawing is seen):
+  `pd-bars` (ERP dashboard bars grow from the baseline), `pd-scan` (POS scan beam sweeps
+  the barcode), `crm-card` / `crm-tick` (a lead card slides New → Talking → Won on a 7s
+  loop and gets ticked), and the FAQ person's nod, talk and wave (`fq-*`).
+- **Reduced motion and no IntersectionObserver:** `useReveal` does nothing and the finished
+  drawing shows. Never hide a drawing behind JS that can fail.
+- **The home hero keeps its own sequence** (`hd-*` classes) and does not use `useReveal`.
+- **Small icons** (`SectorIcon`, `DisciplineIcon`, `ContactIcon`) and the `ReasonDoodle` /
+  `ValueDoodle` drawings are not animated.
+
+### Checking a drawing
+
+- **Nothing may touch the frame.** Keep a margin of at least 3 viewBox units between the
+  drawing and every edge, because stroke width and the wobble filter push ink outside the
+  geometry. A quick test: render all drawings and flag any whose `getBBox()` of the
+  `g[filter]` group is within 3 units of the `viewBox` edge. If one is, move the art in or
+  widen the `viewBox`; do not crop.
+- **Connectors must connect.** A dotted line starts at one object and ends at another;
+  it never trails off into empty space.
+- **Thick marks, not ticks.** Bars and other filled marks are 9-10 wide; hairlines read as
+  loose scratches at small sizes.
+- Look at it at desktop and phone width, with the animation caught mid-draw and finished.
 
 ### Rules
 
@@ -225,7 +272,7 @@ text, and they are the **one deliberate exception to "no decoration"**.
 | Home, Sectors; About sectors | `SectorIcon` | One small icon per sector |
 | Home, FAQ | `FaqDoodle` | A question bubble, an answer bubble with a tick, a waving figure |
 | Home, call to action | `PlaneDoodle` | Two speech bubbles and a paper plane on a looping trail |
-| Each product page | `ProductDoodle` (by slug) | One scene per product: delivery route, salon calendar and scissors, HR clock and fingerprint, sales funnel, two phones, browser window, tunnel through a cloud, search ranking, payslip and bank, POS terminal and QR code |
+| Each product page | `ProductDoodle` (by slug) | One scene per product: delivery route, salon calendar and scissors, HR clock and fingerprint, sales pipeline board (New, Talking, Won) with a lead card moving across, two phones, browser window, tunnel through a cloud, search ranking, payslip and bank, POS terminal with a ₹ screen, a UPI QR code on a phone and a barcode being scanned; ERP is an approved order feeding a dashboard and stock boxes |
 | Services, Web and Mobile | `ProductDoodle` (`websites`, `mobile-apps`) | Fills the panel that has no capability list, with a link to the product page |
 | About | `AboutDoodle`, `VisionDoodle`, `MissionDoodle`, `ValueDoodle` | A sapling growing out of a laptop with a "2025" tag and a Nashik pin; a telescope; an arrow in a target; a bulb, pencil, key and loop |
 | Team | `TeamDoodle`, `DisciplineIcon` | One vignette per role on the page (growth bars and flag, database and services, wireframe and pen) joined by the initials VZ, RM, AB; one icon per capability |
@@ -236,13 +283,15 @@ text, and they are the **one deliberate exception to "no decoration"**.
 
 ### Adding one
 
+0. Draw the shapes in the order you want them to appear: the reveal follows source order.
 1. Write down what the page says, then draw that. Check the inventory above so it does not
    duplicate an existing subject.
 2. Add the component to `src/components/Doodles.tsx` and use the right filter.
 3. Product drawings go in the `ART` map keyed by product slug; article drawings in
    `ARTICLE_ART` keyed by article slug. A new article or product with no entry simply
    shows no drawing, so it can never get a wrong one.
-4. Check it at 1400px wide and at phone width, and run the build.
+4. Check it at 1400px wide and at phone width, catch the draw-in mid-animation, run the
+   frame-margin check above, and run the build.
 5. Add a row to the inventory table.
 
 ---
@@ -256,6 +305,7 @@ text, and they are the **one deliberate exception to "no decoration"**.
 | `.btn-line` | Tertiary. 1px border, `ink` text. |
 | `.btn-invert` | On dark surfaces. `paper` fill, `ink` text. |
 | `.ulink` | Text link. 1px underline, `signal` on hover. |
+| `.flink` | Footer link. Hand-drawn wavy underline (`--scribble` mask, `currentColor`) draws in left to right on hover and keyboard focus; text turns `signal`. Reduced motion: appears instantly. |
 | `.surface` | Card. 1px `ink/12`, white fill. |
 | `.surface-ink` | Dark panel. `ink` fill, `paper` text. |
 | `.field` / `.flabel` | Form input and label. |
@@ -263,7 +313,7 @@ text, and they are the **one deliberate exception to "no decoration"**.
 | `.page-enter` | The navigation enter animation (section 5). |
 
 Buttons and links are **sentence case, 15px, semibold**. Hover states are colour
-changes only.
+changes only, plus the hand-drawn underline on footer links (`.flink`).
 
 Icons: the favicon is the white bird mark on a dark `ink` rounded square (`favicon.ico`,
 `favicon-512.png`, `apple-touch-icon.png`), because the black-on-transparent logo vanished

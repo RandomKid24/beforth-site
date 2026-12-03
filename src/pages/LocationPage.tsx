@@ -33,9 +33,9 @@ interface Copy {
 
 const COPY: Record<Kind, Copy> = {
   erp: {
-    coverTitle: 'What a custom ERP can cover',
+    coverTitle: 'What a custom ERP covers',
     coverNote:
-      'We start with the processes you need today and expand as the business grows. Any module can stand alone, or be wired into one connected system.',
+      'We start with the processes you need today and expand as the business grows. Any module stands alone, or is wired into one connected system.',
     covers: [
       'Inventory management', 'Purchase management', 'Sales management',
       'Production workflows', 'Finance & operations', 'Employee management',
@@ -172,7 +172,7 @@ export default function LocationPage({ kind, slug }: { kind: Kind; slug: string 
                 )}
               </div>
               <div className="surface p-6 md:p-9 h-fit">
-                <span className="label block mb-5">Capabilities can include</span>
+                <span className="label block mb-5">Our capabilities</span>
                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                   {c.covers.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
@@ -201,7 +201,7 @@ export default function LocationPage({ kind, slug }: { kind: Kind; slug: string 
         <div className="wrap relative z-10">
           <div className="rule mb-6" />
           <h2 className="display-lg text-[clamp(1.7rem,3.8vw,2.8rem)] mb-10 max-w-[22ch]">
-            Built for companies that have <span className="accent">outgrown spreadsheets.</span>
+            Built for businesses that have <span className="accent">outgrown spreadsheets.</span>
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-5">

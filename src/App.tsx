@@ -297,7 +297,7 @@ function Hero() {
     <section className="pt-32 md:pt-40 pb-16 md:pb-24 border-b border-ink/12">
       <div className="wrap grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-6 items-center">
         <div>
-        <span className="label">Custom business software · Nashik, India</span>
+        <span className="label">Custom ERP (Enterprise Resource Planning) software · Nashik, India</span>
 
         <h1 className="display-xl text-[clamp(2rem,5.6vw,4.25rem)] max-w-[20ch] mt-5">
           Custom ERP and business software built around <span className="accent">your process.</span>
@@ -367,7 +367,7 @@ function Fit() {
     <section className="section bg-bone">
       <div className="wrap relative z-10">
         <SectionHead
-          title={<>Built for companies that have <span className="accent">outgrown spreadsheets.</span></>}
+          title={<>Built for businesses that have <span className="accent">outgrown spreadsheets.</span></>}
         />
 
         <p className="body max-w-2xl mb-10">
@@ -506,7 +506,7 @@ function OwnTools() {
   return (
     <section className="section">
       <div className="wrap">
-        <SectionHead title={<>Tools we built for <span className="accent">ourselves, and share.</span></>} />
+        <SectionHead title={<>Our <span className="accent">exclusive tools.</span></>} />
         <div className="flex flex-col gap-16 md:gap-24">
           {tools.map((t, i) => (
             <div key={t.slug} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
@@ -911,7 +911,7 @@ function Footer() {
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="flex items-center min-h-[28px] body-tight hover:text-signal transition-colors"
+                    className="flink min-h-[28px] body-tight hover:text-signal"
                   >
                     {item.label}
                   </Link>
@@ -927,7 +927,7 @@ function Footer() {
                 <li key={s.n}>
                   <Link
                     to={s.to}
-                    className="flex items-center min-h-[28px] body-tight hover:text-signal transition-colors"
+                    className="flink min-h-[28px] body-tight hover:text-signal"
                   >
                     {s.title}
                   </Link>
@@ -936,7 +936,7 @@ function Footer() {
               <li>
                 <Link
                   to="/erp-software-india"
-                  className="flex items-center min-h-[28px] body-tight hover:text-signal transition-colors"
+                  className="flink min-h-[28px] body-tight hover:text-signal"
                 >
                   ERP software in India
                 </Link>
@@ -944,7 +944,7 @@ function Footer() {
               <li>
                 <Link
                   to="/locations"
-                  className="flex items-center min-h-[28px] body-tight hover:text-signal transition-colors"
+                  className="flink min-h-[28px] body-tight hover:text-signal"
                 >
                   Where we deliver
                 </Link>
@@ -959,7 +959,7 @@ function Footer() {
                 <li key={x.slug}>
                   <Link
                     to={`/product/${x.slug}`}
-                    className="flex items-center min-h-[28px] body-tight hover:text-signal transition-colors"
+                    className="flink min-h-[28px] body-tight hover:text-signal"
                   >
                     {x.name}
                   </Link>
@@ -974,7 +974,7 @@ function Footer() {
               <li>
                 <a
                   href="mailto:support@beforth.in"
-                  className="flex items-center gap-2 min-h-[28px] body-tight hover:text-signal transition-colors"
+                  className="flink gap-2 min-h-[28px] body-tight hover:text-signal"
                 >
                   <Mail className="w-3.5 h-3.5 shrink-0" /> support@beforth.in
                 </a>
@@ -982,7 +982,7 @@ function Footer() {
               <li>
                 <a
                   href="tel:+919766183834"
-                  className="flex items-center gap-2 min-h-[28px] body-tight hover:text-signal transition-colors"
+                  className="flink gap-2 min-h-[28px] body-tight hover:text-signal"
                 >
                   <Phone className="w-3.5 h-3.5 shrink-0" /> +91 97661 83834
                 </a>
@@ -998,7 +998,7 @@ function Footer() {
           <p className="label !normal-case !tracking-[0.06em]">© {new Date().getFullYear()} BeForth</p>
           <div className="flex flex-wrap items-center gap-x-2">
             {[['/privacy-policy', 'Privacy Policy'], ['/terms', 'Terms & Conditions'], ['/cookie-policy', 'Cookie Policy']].map(([to, label]) => (
-              <Link key={to} to={to} className="flex items-center min-h-[28px] px-2 label hover:text-signal transition-colors">
+              <Link key={to} to={to} className="flink min-h-[28px] px-2 label hover:text-signal">
                 {label}
               </Link>
             ))}
@@ -1006,7 +1006,7 @@ function Footer() {
               href="https://www.linkedin.com/company/beforth-in"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center min-h-[28px] px-2 label hover:text-signal transition-colors"
+              className="flink min-h-[28px] px-2 label hover:text-signal"
             >
               LinkedIn
             </a>
@@ -1014,7 +1014,7 @@ function Footer() {
               href="https://www.instagram.com/beforth.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center min-h-[28px] px-2 label hover:text-signal transition-colors"
+              className="flink min-h-[28px] px-2 label hover:text-signal"
             >
               Instagram
             </a>

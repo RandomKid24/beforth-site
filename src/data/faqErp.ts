@@ -32,7 +32,7 @@ export const ERP_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can it connect to Tally, GST and existing machines?',
-    a: 'Yes. Integrations are part of the build. We connect to accounting tools such as Tally where required, handle GST data in the billing flow, and read from devices and machines that can expose their data. Discovery confirms exactly what needs to connect, and the written scope states it before any build starts.',
+    a: 'Yes. Integrations are part of the build. We connect to accounting tools such as Tally where required, handle GST data in the billing flow, and read from devices and machines that expose their data. Discovery confirms exactly what needs to connect, and the written scope states it before any build starts.',
   },
   {
     q: 'How do you migrate data from spreadsheets?',
@@ -44,7 +44,7 @@ export const ERP_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can it handle multiple locations and companies?',
-    a: 'Yes, where that requirement is in scope. Roles, permissions, stock and reports can be structured for different sites and legal entities, so each team sees what it is responsible for and owners see the whole picture. We confirm the structure during discovery and write it into the scope you approve before the build starts.',
+    a: 'Yes, where that requirement is in scope. Roles, permissions, stock and reports are structured for different sites and legal entities, so each team sees what it is responsible for and owners see the whole picture. We confirm the structure during discovery and write it into the scope you approve before the build starts.',
   },
   {
     q: 'Why build with BeForth rather than a larger vendor?',

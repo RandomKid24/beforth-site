@@ -9,6 +9,7 @@ const SERVICES = [
   {
     n: '01',
     title: 'Custom ERP',
+    art: 'erp',
     summary: 'A business management system designed around your operations.',
     detail:
       'Manage departments, workflows and business data through one connected platform, starting with the processes you need today and expanding as the business grows.',
@@ -21,6 +22,7 @@ const SERVICES = [
   {
     n: '02',
     title: 'CRM',
+    art: 'crm',
     summary: 'Make every lead and follow-up count.',
     detail:
       'A CRM built around your actual sales process, instead of changing your process to fit generic software.',
@@ -33,6 +35,7 @@ const SERVICES = [
   {
     n: '03',
     title: 'HRMS & Payroll',
+    art: 'hrms',
     summary: 'One system for your workforce operations.',
     detail:
       'Employee information, attendance, shifts, leave and payroll through workflows designed around your policies and salary structure, whether the team is ten people or several hundred.',
@@ -171,9 +174,21 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="surface p-6 md:p-9 h-fit">
+                    {service.art && (
+                      <>
+                        <ProductDoodle slug={service.art} className={`w-full max-w-[380px] mx-auto ${service.points ? 'mb-6' : ''}`} />
+                        {service.more && (
+                          <p className="mt-4 text-center">
+                            <Link to={service.more.to} className="ulink">
+                              {service.more.label} <ArrowUpRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </p>
+                        )}
+                      </>
+                    )}
                     {service.points && (
                       <>
-                        <span className="label block mb-5">Capabilities can include</span>
+                        <span className="label block mb-5">Our capabilities</span>
                         <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                           {service.points.map((point) => (
                             <li key={point} className="flex items-start gap-2.5">
@@ -184,22 +199,10 @@ export default function ServicesPage() {
                         </ul>
                       </>
                     )}
-                    {service.art && (
-                      <>
-                        <ProductDoodle slug={service.art} className="w-full max-w-[380px] mx-auto" />
-                        {service.more && (
-                          <p className="mt-4 text-center">
-                            <Link to={service.more.to} className="ulink">
-                              {service.more.label} <ArrowUpRight className="w-3.5 h-3.5" />
-                            </Link>
-                          </p>
-                        )}
-                      </>
-                    )}
                     {i === 0 && (
                       <div className="mt-6 pt-5 border-t border-ink/12">
                         <p className="body mb-4 max-w-md">
-                          Any module can stand alone, or be wired into one connected system.
+                          Any module stands alone, or is wired into one connected system.
                         </p>
                         <Link to="/contact" className="ulink">
                           Discuss your requirements <ArrowUpRight className="w-3.5 h-3.5" />

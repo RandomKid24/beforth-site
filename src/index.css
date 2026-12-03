@@ -50,6 +50,9 @@
 }
 
 @layer components {
+  :root {
+    --scribble: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 7' preserveAspectRatio='none'><path d='M1 4.6C14 2.2 22 5.8 38 3.6S62 2.4 78 4.2S104 3 119 3.8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
+  }
   /* ---- Layout ------------------------------------------------------- */
   .wrap {
     @apply w-full max-w-[1280px] mx-auto px-6 md:px-10;
@@ -125,6 +128,23 @@
     @apply text-signal;
     border-color: var(--color-signal);
   }
+
+  /* Footer links: a hand-drawn underline that draws in from the left on hover/focus. */
+  .flink {
+    @apply relative inline-flex w-fit items-center transition-colors duration-300;
+  }
+  .flink::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 1px; height: 7px;
+    background: currentColor;
+    -webkit-mask: var(--scribble) 0 0 / 100% 100% no-repeat;
+    mask: var(--scribble) 0 0 / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.45s cubic-bezier(.4, 0, .2, 1);
+    pointer-events: none;
+  }
+  .flink:hover::after, .flink:focus-visible::after { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .flink::after { transition: none; } }
 
   /* ---- Surfaces ------------------------------------------------------ */
   .surface {
@@ -246,6 +266,34 @@
 @keyframes fq-nod { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(1.5px) rotate(-2deg); } }
 @keyframes fq-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg); } }
 @keyframes fq-write { 0% { stroke-dashoffset: 1; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+
+/* Drawings draw themselves when scrolled into view (useReveal in Doodles.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .pd:not(.pd-on) g[filter] > * { opacity: 0; }
+  .pd-on .pd-draw { stroke-dasharray: 1; animation: hd-draw 0.65s ease-out var(--d, 0s) both, pd-fill 0.5s ease-out calc(var(--d, 0s) + 0.4s) both; }
+  .pd-on .pd-pop { animation: pd-pop 0.45s ease-out var(--d, 0s) both; }
+  .pd-on .pd-pop[stroke-dasharray] { animation: pd-pop 0.45s ease-out var(--d, 0s) both, pd-march 1.4s linear 1.2s infinite; }
+  .pd-on .pd-bars { transform-box: fill-box; transform-origin: bottom; animation: hd-grow 0.8s ease-out 0.5s both; }
+  .pd-on .pd-scan { animation: pd-scan 2.2s ease-in-out infinite; }
+}
+@keyframes pd-fill { from { fill-opacity: 0; } }
+@keyframes pd-pop { from { opacity: 0; } }
+@keyframes pd-march { to { stroke-dashoffset: -24; } }
+@keyframes pd-scan { 0%, 100% { translate: 0 -14px; } 50% { translate: 0 14px; } }
+
+/* CRM drawing: a lead card moves New -> Talking -> Won and gets ticked. */
+@media (prefers-reduced-motion: no-preference) {
+  .pd-on .crm-card { animation: crm-move 7s ease-in-out infinite; }
+  .pd-on .crm-tick { opacity: 0; transform-box: fill-box; transform-origin: center; animation: crm-tick 7s ease-in-out infinite; }
+}
+@keyframes crm-move {
+  0% { transform: translate(30px, 108px); opacity: 0; }
+  5%, 22% { transform: translate(30px, 108px); opacity: 1; }
+  38%, 56% { transform: translate(130px, 108px); opacity: 1; }
+  72%, 92% { transform: translate(230px, 108px); opacity: 1; }
+  98%, 100% { transform: translate(230px, 108px); opacity: 0; }
+}
+@keyframes crm-tick { 0%, 72% { opacity: 0; transform: scale(0.2); } 80%, 92% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; transform: scale(1); } }
 
 @keyframes arrow-through { 0% { transform: translate(0,0); } 45% { transform: translate(14px,-14px); opacity: 0; } 46% { transform: translate(-14px,14px); opacity: 0; } 100% { transform: translate(0,0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .group:hover [class*="arrow-through"] { animation: none !important; } }

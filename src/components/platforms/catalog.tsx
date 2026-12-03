@@ -121,7 +121,7 @@ export const PLATFORMS: Platform[] = [
     faq: [
       { q: 'Which phones do drivers need?', a: 'The delivery app runs on Android today, and we build an iOS version when a team needs one. It does not need expensive devices, which matters when the phone is issued to drivers rather than bought by them. We confirm the handset models your team actually carries during discovery.' },
       { q: 'What if a driver loses signal?', a: 'We design the app to keep working and send updates once the connection returns, so a dead zone does not stop a delivery. That means a drop in a basement, an industrial area or a rural route is still recorded at the door and reaches the office later, rather than being lost.' },
-      { q: 'Can it connect to our billing or ERP?', a: 'Yes. Orders can flow in from your billing system and delivery status can flow back, so nobody enters the same thing twice. Proof of delivery is captured at the door and the order status reflects it, keeping dispatch, billing and the customer view on the same record.' },
+      { q: 'Can it connect to our billing or ERP?', a: 'Yes. Orders flow in from your billing system and delivery status flows back, so nobody enters the same thing twice. Proof of delivery is captured at the door and the order status reflects it, keeping dispatch, billing and the customer view on the same record.' },
       { q: 'What does the office actually see?', a: 'A live view of the status of every order, changing as it changes, plus the route assigned to each driver and the delivery history. Assign routes, follow progress and see what has been delivered and proved, without phoning drivers to ask where a vehicle is.' },
       { q: 'What is captured at the door?', a: 'Proof of delivery, captured on the driver phone at the point of handover, together with live location and the delivery history for that order. It gives the office a record of what was delivered and when, rather than a claim made later over the phone.' },
     ],
@@ -243,7 +243,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Follow-up reminders', desc: 'Every open deal has an owner and a next action, so nothing quietly goes cold.' },
       { title: 'Quotes linked to deals', desc: 'The quote, the customer and the conversation stay together.' },
       { title: 'Targets and owners', desc: 'See who is carrying what, and how each person is tracking.' },
-      { title: 'Connects to your ERP', desc: 'A won deal can become an order, so sales and operations share one version of the truth.' },
+      { title: 'Connects to your ERP', desc: 'A won deal becomes an order, so sales and operations share one version of the truth.' },
     ],
     flow: [
       { title: 'Capture', desc: 'New leads land in the pipeline with an owner.' },
@@ -252,9 +252,9 @@ export const PLATFORMS: Platform[] = [
       { title: 'Learn', desc: 'Win rate and pipeline reports show what is working.' },
     ],
     faq: [
-      { q: 'Can leads come from our website?', a: 'Yes. Website enquiry forms can create leads in the pipeline directly, assigned to the right person rather than sitting in a shared inbox. Calls and leads added by the sales team go into the same place, so every enquiry has an owner and a next step from the moment it arrives.' },
-      { q: 'Can it connect to our ERP or accounts?', a: 'Yes. Integrations are part of what we build, so deals, orders and invoices stay in step. A won deal can become an order in your existing system, which means sales and operations are working from one version rather than re-keying the same customer twice.' },
-      { q: 'Will it work on a phone?', a: 'Yes. Field sales teams can use a mobile app to update deals and log visits on the spot, rather than waiting until they are back at a desk. The app keeps working when the signal drops and syncs when it returns, so a visit in a basement or a rural route is still recorded.' },
+      { q: 'Can leads come from our website?', a: 'Yes. Website enquiry forms create leads in the pipeline directly, assigned to the right person rather than sitting in a shared inbox. Calls and leads added by the sales team go into the same place, so every enquiry has an owner and a next step from the moment it arrives.' },
+      { q: 'Can it connect to our ERP or accounts?', a: 'Yes. Integrations are part of what we build, so deals, orders and invoices stay in step. A won deal becomes an order in your existing system, which means sales and operations are working from one version rather than re-keying the same customer twice.' },
+      { q: 'Will it work on a phone?', a: 'Yes. Field sales teams use a mobile app to update deals and log visits on the spot, rather than waiting until they are back at a desk. The app keeps working when the signal drops and syncs when it returns, so a visit in a basement or a rural route is still recorded.' },
       { q: 'How do we know our sales team will keep it updated?', a: 'Pipeline stages are named the way your team actually sells, and every open deal carries an owner and a next action. That structure is what makes it usable, rather than a CRM that gets abandoned after a month. We build it around your process during discovery and confirm the flow back to you before development starts.' },
       { q: 'What reporting does a sales head get?', a: 'Pipeline value by stage, live, rather than a forecast assembled from memory. Targets and owners show who is carrying what and how each person is tracking, and win-rate reporting shows which sources actually convert. Reports are built around the questions your sales head asks, not a generic dashboard.' },
     ],
@@ -327,7 +327,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'SEO foundations', desc: 'Clean metadata, sitemap, structured data and sensible page structure as standard.' },
       { title: 'Fast loading', desc: 'Built lean so pages feel instant, which helps visitors and rankings.' },
       { title: 'Customer portals', desc: 'Login areas where customers see their orders, invoices or documents.' },
-      { title: 'Enquiry forms', desc: 'Contact and quote forms that reach the right inbox and can feed your CRM.' },
+      { title: 'Enquiry forms', desc: 'Contact and quote forms that reach the right inbox and feed your CRM.' },
       { title: 'Easy updates', desc: 'Editing set up to match how often you change things, without breaking the layout.' },
     ],
     flow: [
@@ -376,7 +376,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Set up the tunnel', desc: 'We configure the Cloudflare tunnel and access rules on your account.' },
       { title: 'Add machines', desc: 'Office computers and servers are added to the list.' },
       { title: 'Connect', desc: 'Staff open the app, choose a machine and connect.' },
-      { title: 'Stay in control', desc: 'You decide who can reach what, and can change it any time.' },
+      { title: 'Stay in control', desc: 'You decide who reaches what, and change it any time.' },
     ],
     faq: [
       { q: 'Do I need a VPN?', a: 'No. The tunnel replaces the VPN. Nothing on your office network has to be opened to the internet, which removes the exposed ports and the client software a traditional VPN needs on every device. Access is instead governed by rules in Cloudflare Zero Trust.' },
@@ -423,7 +423,7 @@ export const PLATFORMS: Platform[] = [
     ],
     faq: [
       { q: 'Which search engine does it track?', a: 'Google. Positions are tracked for the keywords and pages you choose, which matters because tracking a large generic keyword list tells you nothing. The set is agreed with you so the dashboard reflects the terms your customers actually search on.' },
-      { q: 'How often do positions update?', a: 'Weekly by default. We can agree a different schedule when it makes sense. Rankings move on a timescale of weeks rather than hours, so a daily refresh mostly adds noise, and it is worth knowing which movement is a real change.' },
+      { q: 'How often do positions update?', a: 'Weekly by default. We agree a different schedule when it makes sense. Rankings move on a timescale of weeks rather than hours, so a daily refresh mostly adds noise, and it is worth knowing which movement is a real change.' },
       { q: 'Does it pair with the website we build?', a: 'Yes. The same team builds the site’s search foundations and then tracks the result, so the thing being measured is the thing we changed rather than an unknown. That closes the loop between doing the work and knowing whether it actually earned its place, which is the part usually left to guesswork.' },
       { q: 'Who reads the results?', a: 'You, weekly, in a form that shows which keywords moved and whether the work behind them is paying back. The point is a readable answer to whether the effort is worthwhile, not a chart handed over that nobody opens again.' },
     ],
@@ -496,7 +496,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'GST built in', desc: 'Tax rates applied per item, with the breakup shown on the bill.' },
       { title: 'UPI, card and cash', desc: 'Take any payment type and keep the day’s cash and digital totals separate.' },
       { title: 'Live stock', desc: 'Every sale reduces stock, with a warning when an item runs low.' },
-      { title: 'Recipes and raw materials', desc: 'For kitchens and bakeries, a sale can deduct the ingredients used.' },
+      { title: 'Recipes and raw materials', desc: 'For kitchens and bakeries, a sale deducts the ingredients used.' },
       { title: 'Multi-outlet control', desc: 'Each outlet tracks its own stock and sales, with one master view above them.' },
     ],
     flow: [
@@ -507,8 +507,8 @@ export const PLATFORMS: Platform[] = [
     ],
     faq: [
       { q: 'Does it handle several outlets?', a: 'Yes. Each outlet has its own stock and sales, and you see all of them together from one master view. That matters when you need to move stock between outlets, or check whether a busy counter is actually keeping pace on what it is selling.' },
-      { q: 'Can it track recipes and raw materials?', a: 'Yes, for kitchens and bakeries. A sale can deduct the ingredients that went into it, so the stock figure reflects what is really left rather than what has been sold at the counter. This is the difference between knowing your sales and knowing your cost of goods.' },
-      { q: 'Does it print or send bills?', a: 'Yes. Bills can be printed or sent to the customer, depending on your counter setup. Billing covers GST, UPI, card and cash, with stock updating on every sale across every outlet, so the number on screen is never behind what is on the shelf.' },
+      { q: 'Can it track recipes and raw materials?', a: 'Yes, for kitchens and bakeries. A sale deducts the ingredients that went into it, so the stock figure reflects what is really left rather than what has been sold at the counter. This is the difference between knowing your sales and knowing your cost of goods.' },
+      { q: 'Does it print or send bills?', a: 'Yes. Bills are printed or sent to the customer, depending on your counter setup. Billing covers GST, UPI, card and cash, with stock updating on every sale across every outlet, so the number on screen is never behind what is on the shelf.' },
       { q: 'Is it fast enough for a busy counter?', a: 'That is the point of the design: fast billing, with stock that updates as each sale happens. We look at how your counter actually operates during discovery, because a system that is technically correct but slow at the till gets worked around, and then the numbers are wrong again.' },
     ],
     related: ['salon-erp', 'payroll', 'delivery-tracking'],
@@ -539,7 +539,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Docker and Compose', desc: 'List containers and tail Docker Compose logs without leaving the app.' },
       { title: 'Deploy presets', desc: 'Save a deploy as a preset and run it in one click.' },
       { title: 'Integrated terminal', desc: 'A terminal for the server you are looking at, in the same window.' },
-      { title: 'Optional proxy and AI', desc: 'A SOCKS or Tor proxy can be set per server. Deploy suggestions and voice input use a Groq key and are optional.' },
+      { title: 'Optional proxy and AI', desc: 'A SOCKS or Tor proxy is set per server. Deploy suggestions and voice input use a Groq key and are optional.' },
     ],
     flow: [
       { title: 'Download', desc: 'Get the build for macOS, Windows or Linux from the GitHub releases page.' },
@@ -593,9 +593,9 @@ export const PLATFORMS: Platform[] = [
     ],
     faq: [
       { q: 'What is 4Form?', a: '4Form is a form-management and workflow platform made by BeForth. It lets you create digital forms, track submissions, automate email and connect the data to your CRM.' },
-      { q: 'Can it send data to my CRM?', a: 'Yes. 4Form has CRM integration and an API, so a submission can create a lead or record in another system instead of sitting in an inbox.' },
+      { q: 'Can it send data to my CRM?', a: 'Yes. 4Form has CRM integration and an API, so a submission creates a lead or record in another system instead of sitting in an inbox.' },
       { q: 'Where do I use it?', a: '4Form runs on the web at 4form.beforth.in.' },
-      { q: 'Can BeForth build something custom around it?', a: 'Yes. If your forms feed a wider process such as approvals, a CRM or an ERP, we can build that around it. See our CRM and custom ERP pages.' },
+      { q: 'Can BeForth build something custom around it?', a: 'Yes. If your forms feed a wider process such as approvals, a CRM or an ERP, we build that around it. See our CRM and custom ERP pages.' },
     ],
     related: ['crm', 'erp', 'websites'],
     primary: { label: 'Open 4Form', href: 'https://4form.beforth.in/' },

@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 import Reveal from '@/components/Reveal';
-import { PortfolioDoodle, VerifiedDoodle } from '@/components/Doodles';
+import { PortfolioDoodle } from '@/components/Doodles';
 import { PLATFORMS, type Platform } from '@/components/platforms/catalog';
-import { PUBLISHED_CASE_STUDIES } from '@/data/caseStudies';
 import { CLIENTS } from '@/data/clients';
 
 /**
@@ -24,10 +23,11 @@ const GROUPS = [
   { id: 'people', label: 'People and pay' },
   { id: 'growth', label: 'Sales and web' },
   { id: 'access', label: 'Apps and access' },
+  { id: 'custom', label: 'Custom Software' },
 ] as const;
 type GroupId = (typeof GROUPS)[number]['id'];
 
-const GROUP_OF: Record<string, Exclude<GroupId, 'all'>> = {
+const GROUP_OF: Record<string, Exclude<GroupId, 'all' | 'custom'>> = {
   erp: 'operations',
   'delivery-tracking': 'operations',
   'salon-erp': 'operations',
@@ -149,6 +149,25 @@ function Row({ p, n }: { p: Platform; n: number }) {
   );
 }
 
+/** Anything outside the catalog: software designed from scratch around a client's process. */
+function CustomSoftware() {
+  return (
+    <div className="surface p-6 md:p-9 mb-10 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+      <div>
+        <span className="label block mb-3">Custom Software</span>
+        <h3 className="display-lg text-[clamp(1.4rem,3vw,2.1rem)] mb-3">Software designed around your process.</h3>
+        <p className="body max-w-xl">
+          Beyond the products below, we design and build bespoke software from scratch: internal tools,
+          workflow systems, portals and integrations, shaped to how your business actually runs.
+        </p>
+      </div>
+      <Link to="/contact" className="btn-signal shrink-0">
+        Discuss your software <ArrowRight className="w-4 h-4" />
+      </Link>
+    </div>
+  );
+}
+
 export default function PortfolioPage() {
   const [group, setGroup] = useState<GroupId>('all');
   const shown = PLATFORMS.filter((p) => group === 'all' || GROUP_OF[p.slug] === group);
@@ -186,7 +205,7 @@ export default function PortfolioPage() {
           <div className="rule mb-6" />
           <h2 className="display-lg text-[clamp(1.7rem,4vw,3.2rem)] max-w-[20ch] mb-10">Systems we build, running</h2>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-10">
-            <span className="label">Systems · {shown.length} of {PLATFORMS.length}</span>
+            <span className="label">{group === 'custom' ? 'Custom Software' : `Systems · ${shown.length} of ${PLATFORMS.length}`}</span>
             <div role="group" aria-label="Filter systems" className="flex flex-wrap gap-2">
               {GROUPS.map((g) => (
                 <button
@@ -206,7 +225,9 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <ul className="border-t border-ink/15 pt-10">
+          {(group === 'all' || group === 'custom') && <CustomSoftware />}
+
+          <ul className="border-t border-ink/15 pt-10" hidden={!shown.length}>
             {shown.map((p, i) =>
               i === 0 ? (
                 <Featured key={p.slug} p={p} n={PLATFORMS.indexOf(p) + 1} />
@@ -235,74 +256,6 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <span className="label block mb-5">Client work</span>
-          {PUBLISHED_CASE_STUDIES.length > 0 ? (
-            <ul className="grid md:grid-cols-2 gap-5">
-              {PUBLISHED_CASE_STUDIES.map((c) => (
-                <li key={c.slug} className="surface p-6 md:p-8">
-                  <span className="label block mb-4">{c.kind}{c.named ? '' : ' · Client anonymised'}</span>
-                  <h3 className="display-lg text-xl md:text-2xl mb-3">{c.title}</h3>
-                  <p className="body-tight mb-3">{c.problem}</p>
-                  <p className="body-tight mb-6">{c.solution}</p>
-                  <dl className="pt-5 border-t border-ink/12 grid gap-3">
-                    {c.metrics.map((m) => (
-                      <div key={m.label} className="flex items-baseline justify-between gap-4">
-                        <dt className="body-tight">{m.label}</dt>
-                        <dd className="accent font-semibold text-[15px] whitespace-nowrap">{m.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="surface p-8 md:p-12">
-              <h2 className="display-lg text-[clamp(1.5rem,3.4vw,2.4rem)] max-w-[22ch] mb-6">
-                Proof we can publish today
-              </h2>
-              <p className="body max-w-2xl mb-8">
-                No case studies are published yet. These are the facts we can stand behind
-                today, rather than invented outcomes. A case study goes up here once a client
-                has agreed to it and the before-and-after figures can be checked.
-              </p>
-              <dl className="grid md:grid-cols-2 gap-x-10 gap-y-6 border-t border-ink/12 pt-8">
-                <div>
-                  <dt className="label mb-2">Working previews</dt>
-                  <dd className="body-tight">13 working product previews on labelled sample data, with no signup.</dd>
-                </div>
-                <div>
-                  <dt className="label mb-2">Named clients</dt>
-                  <dd className="body-tight">9 named clients: {CLIENTS.join(', ')}.</dd>
-                </div>
-                <div>
-                  <dt className="label mb-2">Named leads</dt>
-                  <dd className="body-tight">Vivek Zope (CEO), Ritesh Mahale (CTO) and Aditya Badgujar (COO).</dd>
-                </div>
-                <div>
-                  <dt className="label mb-2">Response time</dt>
-                  <dd className="body-tight">We reply within one working day.</dd>
-                </div>
-                <div>
-                  <dt className="label mb-2">Open source</dt>
-                  <dd className="body-tight">SerOp is published under the Apache-2.0 licence.</dd>
-                </div>
-                <div>
-                  <dt className="label mb-2">Founded</dt>
-                  <dd className="body-tight">BeForth was founded in 2025 in Nashik, Maharashtra, India.</dd>
-                </div>
-              </dl>
-              <div className="mt-9 flex flex-wrap items-center gap-6">
-                <VerifiedDoodle className="hidden sm:block w-[180px]" />
-                <Link to="/contact" className="btn-signal">
-                  Ask about similar work <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
       <section className="pb-20 md:pb-28">
         <div className="wrap">
           <div className="rule mb-10" />

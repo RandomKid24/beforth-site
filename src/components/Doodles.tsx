@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 /**
  * Hand-drawn style illustrations for the home page.
@@ -49,6 +49,40 @@ type Props = { className?: string };
 /* ------------------------------------------------------------------ */
 /* Hero: scattered spreadsheets become one connected system             */
 /* ------------------------------------------------------------------ */
+/**
+ * Scroll-in reveal, like the home hero: the first time a drawing is on screen
+ * its outlines draw themselves in (stroke-dashoffset on pathLength=1), fills
+ * fade in behind them, and dotted connectors pop in then keep marching. The
+ * per-element delay is set here; the motion itself is CSS (.pd in index.css).
+ * Skipped for reduced-motion visitors and browsers without IntersectionObserver,
+ * who just see the finished drawing.
+ */
+function useReveal() {
+  return useCallback((node: SVGSVGElement | null) => {
+    if (!node || typeof window === 'undefined') return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    node.classList.add('pd');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      let i = 0;
+      node.querySelectorAll<SVGGeometryElement>('path,line,rect,circle,ellipse,polyline,polygon').forEach((el) => {
+        if (el.getAttribute('class')) return; // elements with their own animation
+        el.style.setProperty('--d', `${Math.min(i++ * 0.03, 1.4).toFixed(2)}s`);
+        const stroke = el.getAttribute('stroke');
+        if (el.hasAttribute('stroke-dasharray') || stroke === 'none') {
+          el.classList.add('pd-pop');
+        } else {
+          el.setAttribute('pathLength', '1');
+          el.classList.add('pd-draw');
+        }
+      });
+      node.classList.add('pd-on');
+    }, { threshold: 0.25 });
+    io.observe(node);
+  }, []);
+}
+
 export function HeroDoodle({ className }: Props) {
   return (
     <svg viewBox="0 0 540 400" className={className} aria-hidden="true" focusable="false" {...common}>
@@ -171,7 +205,7 @@ export function HubDoodle({ className }: Props) {
     { x: 208, y: 128, icon: <path d="M-7 6v-6M-2 6v-11M3 6v-8M8 6v-4" strokeWidth="3" /> }, // reporting
   ];
   return (
-    <svg viewBox="0 0 244 200" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 244 200" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch-md)" strokeWidth="2.4" stroke={INK}>
         {/* the one thread everything hangs on */}
         <path d="M6 168C20 150 24 148 36 146C58 142 66 92 82 72C98 54 108 134 124 138C142 142 150 70 168 62C188 54 196 130 208 128C220 126 226 112 238 94" stroke={SIGNAL} strokeWidth="3.4" />
@@ -194,7 +228,7 @@ export function HubDoodle({ className }: Props) {
 /** Fits: a spreadsheet bursting at the seams. */
 export function SheetDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 120 96" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="-2 -4 124 102" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2" stroke={INK}>
         <g transform="rotate(-5 56 52)">
           <rect x="14" y="22" width="84" height="62" fill={PAPER} />
@@ -212,7 +246,7 @@ export function SheetDoodle({ className }: Props) {
 export function SiteDoodle({ className }: Props) {
   // "Just need a simple website": a business card with a web address.
   return (
-    <svg viewBox="0 0 120 96" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 120 96" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2" stroke={INK}>
         <g transform="rotate(-6 60 50)">
           <rect x="14" y="20" width="92" height="58" fill={PAPER} />
@@ -234,7 +268,7 @@ export function RoadDoodle({ className }: Props) {
   const base = 232;
   const steps = Array.from({ length: 6 }, (_, i) => ({ x: 14 + i * 42, h: 34 + i * 25 }));
   return (
-    <svg viewBox="0 0 280 260" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 280 260" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.3" stroke={INK}>
         {steps.map((s, i) => {
           const y = base - s.h;
@@ -323,7 +357,7 @@ export function SectorIcon({ name, className }: { name: string; className?: stri
 export function PlaneDoodle({ className }: Props) {
   const wave = 'var(--color-wave)';
   return (
-    <svg viewBox="0 0 300 180" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 300 180" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={wave}>
         {/* the conversation: two speech bubbles */}
         <path d="M16 20h74a8 8 0 0 1 8 8v28a8 8 0 0 1 -8 8H48l-16 14v-14H16a8 8 0 0 1 -8 -8V28a8 8 0 0 1 8 -8z" />
@@ -346,7 +380,7 @@ export function PlaneDoodle({ className }: Props) {
         {/* sparks */}
         <path d="M262 132v12M256 138h12" strokeWidth="2.4" />
         <path d="M184 22v10M179 27h10" strokeWidth="2.4" />
-        <path d="M290 98l8 -6M292 108h10" strokeWidth="2.2" />
+        <path d="M282 98l8 -6M284 108h10" strokeWidth="2.2" />
       </g>
     </svg>
   );
@@ -387,7 +421,7 @@ export function ReasonDoodle({ index, className }: { index: number; className?: 
     </>,
   ];
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg viewBox="-2 -2 68 68" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch-md)" strokeWidth="2.4" stroke={INK}>
         {art[index % art.length]}
       </g>
@@ -414,7 +448,7 @@ const COIL = (() => {
 export function TangleDoodle({ className }: Props) {
   const wave = 'var(--color-wave)';
   return (
-    <svg viewBox="0 0 260 92" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 260 92" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.8" stroke={wave}>
         <path d={COIL} />
         <path d="M160 46H206" />
@@ -431,7 +465,7 @@ export function TangleDoodle({ className }: Props) {
 /* ------------------------------------------------------------------ */
 export function FaqDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 260 320" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 260 332" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.6" stroke={INK}>
         {/* a big question bubble */}
         <path d="M30 20h140a10 10 0 0 1 10 10v92a10 10 0 0 1 -10 10H78l-26 24v-24H30a10 10 0 0 1 -10 -10V30a10 10 0 0 1 10 -10z" fill={PAPER} />
@@ -548,23 +582,40 @@ const ART: Record<string, React.ReactNode> = {
   ),
   crm: (
     <>
-      <g fill={PAPER}>
-        <path d="M48 56H272L196 140V178H124V140Z" />
+      {/* a sales pipeline board: a lead card moves New → Talking → Won */}
+      {[20, 120, 220].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="30" width="80" height="170" rx="4" fill={i === 2 ? BONE : PAPER} strokeWidth="2" />
+          <path d={`M${x} 56H${x + 80}`} strokeWidth="1.6" />
+        </g>
+      ))}
+      <g stroke="none" fill={INK} fontSize="12" fontWeight="700" fontFamily="inherit">
+        <text x="30" y="48">New</text>
+        <text x="130" y="48">Talking</text>
+        <text x="230" y="48" fill={SIGNAL}>Won</text>
       </g>
-      <path d="M84 92H236M112 124H208" strokeWidth="2" />
-      <g>
-        <circle cx="96" cy="22" r="7" fill={BONE} />
-        <circle cx="132" cy="14" r="7" fill={BONE} />
-        <circle cx="170" cy="24" r="7" fill={BONE} />
-        <circle cx="206" cy="14" r="7" fill={BONE} />
-        <circle cx="240" cy="26" r="7" fill={BONE} />
-        <path d="M110 36v10M152 36v10M190 36v10M222 36v10" stroke={SIGNAL} strokeWidth="2.4" />
+      {/* other leads already on the board */}
+      {[[30, 66], [30, 150], [130, 66], [230, 66], [230, 150]].map(([x, y]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`} opacity="0.75">
+          <rect x="0" y="0" width="60" height="34" rx="3" fill={PAPER} strokeWidth="1.6" />
+          <circle cx="13" cy="12" r="4.5" fill={BONE} strokeWidth="1.6" />
+          <path d="M24 10h26M24 18h16M8 27h44" strokeWidth="1.4" strokeOpacity="0.6" />
+        </g>
+      ))}
+      {/* stage arrows */}
+      <g stroke={SIGNAL} strokeWidth="2.6">
+        <path d="M104 125h12M112 119l6 6l-6 6" />
+        <path d="M204 125h12M212 119l6 6l-6 6" />
       </g>
-      <circle cx="160" cy="204" r="13" stroke={SIGNAL} strokeWidth="3" fill={PAPER} />
-      <path d="M153 204l5 5l9 -11" stroke={SIGNAL} strokeWidth="3" />
-      <g transform="translate(246 130)">
-        <path d="M0 0h50a8 8 0 0 1 8 8v26a8 8 0 0 1 -8 8H30l-12 10v-10H8a8 8 0 0 1 -8 -8V8a8 8 0 0 1 8 -8z" fill={PAPER} />
-        <path d="M10 15h.1M29 15h.1M48 15h.1" stroke={SIGNAL} strokeWidth="3.4" />
+      {/* the lead being worked: slides across the stages, ticks off at Won */}
+      <g className="crm-card" transform="translate(30 108)">
+        <rect x="0" y="0" width="60" height="34" rx="3" fill={PAPER} stroke={SIGNAL} strokeWidth="2.6" />
+        <circle cx="13" cy="12" r="4.5" fill={SIGNAL} stroke="none" />
+        <path d="M24 10h26M24 18h16M8 27h44" strokeWidth="1.6" />
+        <g className="crm-tick">
+          <circle cx="56" cy="2" r="9" fill={SIGNAL} stroke="none" />
+          <path d="M51 2l4 4l7 -8" stroke={PAPER} strokeWidth="2.6" />
+        </g>
       </g>
     </>
   ),
@@ -743,56 +794,74 @@ const ART: Record<string, React.ReactNode> = {
   // custom ERP: an order is approved and the stock it uses drops
   erp: (
     <>
-      <g transform="translate(24 24)">
-        <path d="M0 0h96v128H0z" fill={PAPER} />
-        <path d="M14 20h50M14 38h68M14 56h40" strokeWidth="1.8" />
-        <rect x="14" y="76" width="68" height="34" fill={BONE} />
-        <circle cx="60" cy="93" r="11" stroke={SIGNAL} strokeWidth="2.6" />
-        <path d="M54 93l4 4l8 -9" stroke={SIGNAL} strokeWidth="2.6" />
-        <path d="M22 98h20" strokeWidth="2" />
+      {/* the order, approved */}
+      <g transform="translate(18 32)">
+        <path d="M0 0h88v120H0z" fill={PAPER} />
+        <path d="M12 16h44M12 30h62M12 44h36" strokeWidth="1.8" />
+        <rect x="12" y="62" width="64" height="40" fill={BONE} />
+        <circle cx="54" cy="82" r="12" stroke={SIGNAL} strokeWidth="2.6" />
+        <path d="M48 82l4 4l8 -9" stroke={SIGNAL} strokeWidth="2.6" />
+        <path d="M20 76h20M20 88h14" strokeWidth="2" />
       </g>
-      <path d="M132 88H182" stroke={SIGNAL} strokeWidth="3" strokeDasharray="2 8" />
-      <path d="M182 88l-9 -6M182 88l-9 6" stroke={SIGNAL} strokeWidth="3" />
-      <g transform="translate(196 98)">
-        <rect x="0" y="40" width="40" height="40" fill={BONE} />
-        <rect x="44" y="40" width="40" height="40" fill={BONE} />
-        <rect x="22" y="0" width="40" height="40" fill={PAPER} />
-        <path d="M0 60h40M44 60h40M22 20h40" strokeWidth="1.8" />
+      <path d="M116 92H164" stroke={SIGNAL} strokeWidth="3" strokeDasharray="2 8" />
+      <path d="M164 92l-9 -6M164 92l-9 6" stroke={SIGNAL} strokeWidth="3" />
+      {/* the dashboard it feeds */}
+      <g transform="translate(178 20)">
+        <rect x="0" y="0" width="124" height="84" fill={PAPER} />
+        <path d="M0 16H124" />
+        <circle cx="10" cy="8" r="2.4" fill={INK} stroke="none" />
+        <circle cx="19" cy="8" r="2.4" fill={INK} stroke="none" />
+        <path className="pd-bars" d="M18 72V54M36 72V40M54 72V48M72 72V30" strokeWidth="10" stroke={SIGNAL} strokeOpacity="0.85" />
+        <path d="M8 72H116" strokeWidth="1.8" />
+        <path d="M88 58l12 -10l8 6l8 -14" stroke={INK} strokeWidth="2" />
       </g>
-      <g transform="translate(196 28)">
-        <path d="M0 40h84" />
-        <path d="M0 40V16M28 40V4M56 40V24M84 40V12" strokeWidth="5" stroke={SIGNAL} />
+      {/* and the stock it updates */}
+      <path d="M240 108V124" stroke={SIGNAL} strokeWidth="2.6" strokeDasharray="2 7" />
+      <g transform="translate(204 128)">
+        <rect x="0" y="34" width="34" height="34" fill={BONE} />
+        <rect x="38" y="34" width="34" height="34" fill={BONE} />
+        <rect x="19" y="0" width="34" height="34" fill={PAPER} />
+        <path d="M0 51h34M38 51h34M19 17h34" strokeWidth="1.8" />
       </g>
     </>
   ),
   pos: (
     <>
-      <g transform="translate(34 14)">
+      {/* receipt printing out of the till */}
+      <g transform="translate(34 12)">
         <path d="M18 0h64v70H18z" fill={PAPER} />
         <path d="M28 14h44M28 28h30M28 42h38" strokeWidth="1.8" />
+        <path d="M60 54h12" stroke={SIGNAL} strokeWidth="2.4" />
         <path d="M82 70l-5 6l-5 -6l-5 6l-5 -6l-5 6l-5 -6l-5 6l-5 -6l-5 6l-5 -6" fill="none" />
       </g>
-      <g transform="translate(26 92)">
-        <rect x="0" y="0" width="120" height="84" rx="8" fill={PAPER} />
-        <rect x="12" y="12" width="96" height="30" fill={BONE} />
-        <path d="M20 22h40M20 32h24" strokeWidth="2" />
-        <path d="M82 28l5 5l9 -12" stroke={SIGNAL} strokeWidth="2.8" />
+      {/* the till */}
+      <g transform="translate(24 92)">
+        <rect x="0" y="0" width="122" height="84" rx="8" fill={PAPER} />
+        <rect x="12" y="12" width="98" height="30" fill={BONE} />
+        <path d="M20 22h34M20 32h20" strokeWidth="2" />
+        <path d="M84 18h12M84 24h12M88 18c8 0 8 10 0 10h-2l8 8" stroke={SIGNAL} strokeWidth="2.4" />
         <path d="M18 56h.1M38 56h.1M58 56h.1M78 56h.1M98 56h.1M18 70h.1M38 70h.1M58 70h.1M78 70h.1M98 70h.1" strokeWidth="5" />
       </g>
-      <g transform="translate(200 40)">
-        <rect x="0" y="0" width="84" height="84" fill={PAPER} />
-        <rect x="8" y="8" width="22" height="22" />
-        <rect x="54" y="8" width="22" height="22" />
-        <rect x="8" y="54" width="22" height="22" />
-        <rect x="14" y="14" width="10" height="10" fill={INK} />
-        <rect x="60" y="14" width="10" height="10" fill={INK} />
-        <rect x="14" y="60" width="10" height="10" fill={INK} />
-        <path d="M40 10v8M46 22v8M40 40h10M58 44v10M70 40h6M48 58v14M62 64h12M70 76h4M38 66h4" strokeWidth="3.2" stroke={SIGNAL} />
+      {/* a phone showing a UPI code */}
+      <g transform="translate(196 12)">
+        <rect x="0" y="0" width="80" height="114" rx="10" fill={PAPER} />
+        <path d="M30 8h20" strokeWidth="2" />
+        <rect x="10" y="20" width="20" height="20" />
+        <rect x="50" y="20" width="20" height="20" />
+        <rect x="10" y="60" width="20" height="20" />
+        <rect x="15" y="25" width="10" height="10" fill={INK} />
+        <rect x="55" y="25" width="10" height="10" fill={INK} />
+        <rect x="15" y="65" width="10" height="10" fill={INK} />
+        <path d="M38 24v8M44 38v8M36 50h10M54 52v10M62 50h8M40 66v12M56 72h12M62 82h6" strokeWidth="3" stroke={SIGNAL} />
+        <path d="M24 100l6 6l12 -14" stroke={SIGNAL} strokeWidth="3" />
+        <path d="M50 100h20" strokeWidth="2" />
       </g>
-      <g transform="translate(200 150)">
+      {/* a barcode being scanned */}
+      <g transform="translate(196 146)">
         <path d="M0 0v34M6 0v34M10 0v34M18 0v34M24 0v34M30 0v34M38 0v34M44 0v34M52 0v34M58 0v34M66 0v34M72 0v34M80 0v34" strokeWidth="2.2" />
       </g>
-      <path d="M150 140H190" stroke={SIGNAL} strokeWidth="3" strokeDasharray="2 8" />
+      <path className="pd-scan" d="M188 163H288" stroke={SIGNAL} strokeWidth="2.8" />
+      <path d="M150 163H184" stroke={SIGNAL} strokeWidth="3" strokeDasharray="2 8" />
     </>
   ),
 };
@@ -801,7 +870,7 @@ export function ProductDoodle({ slug, className }: { slug: string; className?: s
   const art = ART[slug];
   if (!art) return null;
   return (
-    <svg viewBox="0 0 320 220" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 320 220" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {art}
       </g>
@@ -815,7 +884,7 @@ export function ProductDoodle({ slug, className }: { slug: string; className?: s
 /** About hero: software that fits the business, like a piece into a puzzle. */
 export function AboutDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 360 240" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 360 240" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {/* a young company: a sapling growing out of a laptop */}
         <path d="M66 214h228l-16 -16H82z" fill={BONE} />
@@ -842,7 +911,7 @@ export function VisionDoodle({ className, dark }: Props & { dark?: boolean }) {
   const ink = dark ? 'var(--color-paper)' : INK;
   const accent = dark ? 'var(--color-wave)' : SIGNAL;
   return (
-    <svg viewBox="0 0 160 110" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 160 110" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={ink}>
         <path d="M18 74L84 36l12 22L30 96z" fill={dark ? 'none' : BONE} />
         <path d="M84 36l10 -6l14 24l-10 6" />
@@ -862,7 +931,7 @@ export function MissionDoodle({ className, dark }: Props & { dark?: boolean }) {
   const ink = dark ? 'var(--color-paper)' : INK;
   const accent = dark ? 'var(--color-wave)' : SIGNAL;
   return (
-    <svg viewBox="0 0 160 110" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 160 110" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={ink}>
         <circle cx="62" cy="64" r="38" />
         <circle cx="62" cy="64" r="24" />
@@ -913,7 +982,7 @@ export function ValueDoodle({ index, className }: { index: number; className?: s
 export function TeamDoodle({ className }: Props) {
   const cards = [24, 140, 256];
   return (
-    <svg viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {cards.map((x) => (
           <rect key={x} x={x} y="24" width="80" height="112" fill={PAPER} />
@@ -1014,7 +1083,7 @@ export function DisciplineIcon({ name, className }: { name: string; className?: 
 /** Hero: you describe the mess, we show the system. */
 export function ContactDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {/* a desk phone: call us */}
         <rect x="22" y="146" width="96" height="48" rx="8" fill={PAPER} />
@@ -1086,7 +1155,7 @@ export function ContactIcon({ name, className }: { name: string; className?: str
 /* ------------------------------------------------------------------ */
 export function NotFoundDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {/* the exit: a door, ajar, with a sign above it */}
         <rect x="236" y="34" width="98" height="166" fill={BONE} />
@@ -1125,7 +1194,7 @@ export function NotFoundDoodle({ className }: Props) {
 /** Insights hero: an open notebook, an idea, a pencil. */
 export function InsightsDoodle({ className }: Props) {
   return (
-    <svg viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 360 230" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {/* the notebook */}
         <path d="M30 92Q105 76 180 94V206Q105 190 30 206Z" fill={PAPER} />
@@ -1214,7 +1283,7 @@ export function ArticleDoodle({ slug, className }: { slug: string; className?: s
   const art = ARTICLE_ART[slug];
   if (!art) return null;
   return (
-    <svg viewBox="0 0 200 130" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 200 130" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {art}
       </g>
@@ -1254,7 +1323,7 @@ export function PortfolioDoodle({ className }: Props) {
     );
   };
   return (
-    <svg viewBox="0 0 380 240" className={className} aria-hidden="true" focusable="false" {...common}>
+    <svg ref={useReveal()} viewBox="0 0 380 240" className={className} aria-hidden="true" focusable="false" {...common}>
       <g filter="url(#sketch)" strokeWidth="2.4" stroke={INK}>
         {/* the board and its pins */}
         <rect x="6" y="6" width="368" height="196" fill={PAPER} />
